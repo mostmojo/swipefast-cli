@@ -2,6 +2,8 @@
 
 [![Claude builds a checkout in Swipefast as a draft, and a live price change waits for approval](docs/demo.gif)](https://swipefast.io/agents)
 
+[![Swipefast MCP connector](https://glama.ai/mcp/connectors/io.github.mostmojo/swipefast/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.mostmojo/swipefast)
+
 [Swipefast](https://swipefast.io) is the checkout your AI builds: a branded checkout with order bumps, one-click upsells, payment plans and courses, which Claude, ChatGPT and other AI apps can set up for you. You approve anything buyers would see.
 
 This repo has two things:
@@ -65,7 +67,13 @@ Add `--json` to any command for compact output, for scripts and agents.
 
 `skills/swipefast/SKILL.md` tells an agent when to reach for Swipefast and the rules to follow: never invent prices or links, money changes on a live checkout go to approvals, publishing is your decision.
 
-**Claude Code:** copy the folder into your skills.
+**Any agent with Agent Skills** (Claude Code, Codex, Cursor, Cline and others), in one line:
+
+```bash
+npx skills add mostmojo/swipefast-cli
+```
+
+**Claude Code by hand:** copy the folder into your skills.
 
 ```bash
 mkdir -p ~/.claude/skills && cp -r skills/swipefast ~/.claude/skills/
