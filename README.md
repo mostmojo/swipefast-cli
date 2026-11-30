@@ -2,6 +2,8 @@
 
 [![Claude builds a checkout in Swipefast as a draft, and a live price change waits for approval](docs/demo.gif)](https://swipefast.io/agents)
 
+[![Swipefast MCP connector](https://glama.ai/mcp/connectors/io.github.mostmojo/swipefast/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.mostmojo/swipefast)
+
 [Swipefast](https://swipefast.io) is the checkout your AI builds: a branded checkout with order bumps, one-click upsells, payment plans and courses, which Claude, ChatGPT and other AI apps can set up for you. You approve anything buyers would see.
 
 This repo has two things:
