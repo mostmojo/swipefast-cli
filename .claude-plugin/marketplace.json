@@ -1,0 +1,20 @@
+{
+  "name": "swipefast",
+  "owner": {
+    "name": "Jacob Pegs",
+    "url": "https://swipefast.io"
+  },
+  "metadata": {
+    "description": "Swipefast for Claude Code: the hosted MCP server and the agent skill for building checkouts with your approval."
+  },
+  "plugins": [
+    {
+      "name": "swipefast",
+      "source": "./",
+      "description": "The checkout your AI builds: checkouts, order bumps and upsells, with money changes you approve.",
+      "version": "0.2.2",
+      "homepage": "https://swipefast.io/developers/mcp",
+      "license": "MIT"
+    }
+  ]
+}

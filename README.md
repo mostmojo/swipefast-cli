@@ -67,6 +67,15 @@ Add `--json` to any command for compact output, for scripts and agents.
 
 `skills/swipefast/SKILL.md` tells an agent when to reach for Swipefast and the rules to follow: never invent prices or links, money changes on a live checkout go to approvals, publishing is your decision.
 
+**Claude Code plugin** (the MCP server and the skill together):
+
+```text
+/plugin marketplace add mostmojo/swipefast-cli
+/plugin install swipefast@swipefast
+```
+
+Then run `/mcp` and sign in to Swipefast when Claude Code asks.
+
 **Any agent with Agent Skills** (Claude Code, Codex, Cursor, Cline and others), in one line:
 
 ```bash
