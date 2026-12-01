@@ -98,7 +98,7 @@ Step-by-step setup for [20 AI apps](https://swipefast.io/agents), including [Cla
 
 ## Links
 
-- [Swipefast](https://swipefast.io): the checkout your AI builds, from $29 a month with a 7-day free trial, 0% of your sales
+- [Swipefast](https://swipefast.io): the checkout your AI builds, from $29 a month with a 7-day free trial, 0% of your sales except 0.2% on Stripe Tax orders
 - [MCP server docs](https://swipefast.io/developers/mcp)
 - [REST API](https://swipefast.io/developers/api)
 - [Status](https://swipefast.io/status)
