@@ -4,7 +4,7 @@
 
 [![Swipefast MCP connector](https://glama.ai/mcp/connectors/io.github.mostmojo/swipefast/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.mostmojo/swipefast)
 
-[Swipefast](https://swipefast.io) is the checkout your AI builds: a branded checkout with order bumps, one-click upsells, payment plans and courses, which Claude, ChatGPT and other AI apps can set up for you. You approve anything buyers would see.
+[Swipefast](https://swipefast.io) is the checkout your AI builds: a branded checkout with order bumps, one-click upsells, payment plans and courses, which Claude, ChatGPT and other AI apps can set up for you. You approve anything that touches money on a live checkout; other changes apply straight away and can be rolled back. [What the tools can do](#what-the-tools-can-do) lists every tool that publishes, sends, deletes, pays or changes access.
 
 This repo has two things:
 
@@ -54,14 +54,52 @@ Add `--json` to any command for compact output, for scripts and agents.
 
 `swipefast call <tool>` runs any tool on the MCP server, so new tools work here the day they ship. Pass arguments as `--name value` pairs, or all at once with `--args '{"days": 30}'`.
 
-## What it can and can't do
+## What the tools can do
 
-- New checkouts are **drafts** until you publish them.
-- On a **live** checkout, anything that touches money (a price, a delivery link, a payment plan, a new offer) doesn't happen straight away. It becomes a request on your Approvals page in Swipefast, and you get an email.
-- Wording, design, the sales page and switching or removing offers on a live checkout apply straight away. They're listed on your Approvals page too, and anything there can be rolled back.
-- `publish` only **asks**. You confirm with one tap in Swipefast.
+Most tools only read (sales, orders, stats, bookings, findings) and change nothing. The rest change things in your Swipefast account. This is everything they can do, in plain words.
+
+### Money: waits for your approval
+
+- On a **live** checkout, anything that touches money (a price, currency, billing, a delivery link, a payment plan, an early-bird price, a new order bump or upsell, a retention discount or pause) doesn't happen straight away. It becomes a request on your Approvals page in Swipefast, and you get an email.
+- Affiliate commission tiers (`set_commission_tiers`) wait for your approval once your program has an approved affiliate.
+- **Two tools pay or move money:** paying your affiliates by PayPal (`create_payout_run`) and moving a subscriber to a pricier plan (`change_subscription_plan`). Both always wait for your approval in Swipefast, and only work with an API key. Claude, ChatGPT and other apps that connect by signing in don't get them.
 - Nothing here can refund a buyer.
-- The two tools that move money, paying your affiliates (`create_payout_run`) and moving a subscriber to a pricier plan (`change_subscription_plan`), always wait for your approval in Swipefast, and only work with an API key. Claude, ChatGPT and other apps that connect by signing in don't get them.
+
+### Publish and take down
+
+- New checkouts are **drafts** until you publish them. `publish_checkout` only **asks**: you confirm with one tap in Swipefast.
+- `unpublish_checkout` takes a live checkout offline **straight away**, without asking you in Swipefast. Buyers can't open it until you publish it again.
+- `set_link_page` changes your public link-in-bio page. If it's already published, changes show straight away.
+
+### Changes that apply straight away
+
+These apply on a live checkout without an approval. Each is listed on your Approvals page, where you can roll it back:
+
+- Wording, design and the sales page (`update_checkout`, `set_sales_page`, `edit_sales_page`)
+- Switching, reordering or removing offers (`remove_order_bump`, `remove_upsell`, `set_offer_chain`)
+- Lessons in a live course (`add_lesson`, `update_lesson`, `delete_lesson`)
+
+Coupons (`create_coupon`) work at checkout as soon as they're made. You can switch them off in Swipefast.
+
+### Delete
+
+- `delete_lesson` deletes a lesson with its text, video and download. On a live course you can roll it back; on a draft course it's gone for good.
+- `remove_order_bump`, `remove_upsell` and `remove_email_rule` remove an offer or an automation.
+
+### Send emails and notify people
+
+- `add_email_rule` adds buyers to a tag or sequence in your email tool (Kit, Mailchimp, ActiveCampaign, beehiiv, MailerLite, Kajabi or HighLevel) when they buy, refund, cancel, book or abandon a checkout. **Joining a sequence can start emails to your buyers.** It applies straight away, also on a live checkout.
+- `cancel_booking` cancels a booked call **straight away, and it can't be undone**. The buyer is told by their calendar or by email. A paid call isn't refunded.
+- `reschedule_booking` moves a booked call straight away, and the buyer is told the new time.
+
+### Change who has access
+
+- `add_coaching_clients` gives people access to book calls in your coaching package, and by default emails each of them an invite link.
+- Every tool takes an optional `account`, so it can work in your other accounts (a second brand, or a client's account you manage), not only your own.
+
+### What the agent skill tells AI apps
+
+The skill in this repo tells agents to ask you before anything on this list that publishes, sends, deletes or notifies someone, and to name the checkout, lesson, booking or person first.
 
 ## The agent skill
 

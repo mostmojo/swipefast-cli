@@ -11,8 +11,8 @@
     {
       "name": "swipefast",
       "source": "./",
-      "description": "The checkout your AI builds: checkouts, order bumps and upsells, with money changes you approve.",
-      "version": "0.2.2",
+      "description": "The checkout your AI builds: checkouts, order bumps and upsells, with money changes on live checkouts you approve.",
+      "version": "0.2.3",
       "homepage": "https://swipefast.io/developers/mcp",
       "license": "MIT"
     }

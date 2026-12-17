@@ -23,7 +23,8 @@ Every CLI command is one MCP tool, and `swipefast call <tool> --args '<json>'` r
 - **On a live checkout, money waits for the user.** A price, currency, billing, delivery link, payment plan, early-bird price or campaign, a new order bump or upsell, a retention discount or pause, or a subscriber's plan change becomes an approval request (`status: pending_approval`, with an `approvalUrl`). Tell the user to approve it in Swipefast, and check later with `approval_status`. Don't ask again while it's pending.
 - **Everything else on a live checkout applies straight away** (`status: applied`): the sales page, wording and design, switching or removing an offer, the order of the offers after payment, a lesson in a live course. Tell the user what changed. It's listed on their Approvals page, where they can roll it back; there's nothing for them to approve. Send wording and price changes in separate calls, so the wording doesn't wait on the price.
 - **Publishing is the user's decision.** `publish_checkout` only asks. The user confirms it with one tap in Swipefast, and a yes in this chat is not their approval. Say so plainly.
-- **You can't refund, pay out or move money.** Those stay with the user in the dashboard.
+- **You can't refund.** Paying affiliates (`create_payout_run`) and moving a subscriber to a pricier plan (`change_subscription_plan`) only exist with an API key, and always wait for the user's approval in Swipefast.
+- **Ask first, and name the thing, before anything that publishes, sends, deletes or notifies someone:** `unpublish_checkout`, `delete_lesson`, `cancel_booking` (can't be undone; a paid call isn't refunded), `reschedule_booking`, `add_coaching_clients` (emails an invite), `add_email_rule` (can start emails to buyers), `remove_order_bump`, `remove_upsell`, `remove_email_rule`, and `set_link_page` on a published page.
 - **Errors come back as `{code, message, hint}`.** Follow the hint.
 
 ## Common jobs

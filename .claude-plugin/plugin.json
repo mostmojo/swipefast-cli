@@ -1,7 +1,7 @@
 {
   "name": "swipefast",
-  "version": "0.2.2",
-  "description": "The checkout your AI builds: checkouts, order bumps and upsells, with money changes you approve.",
+  "version": "0.2.3",
+  "description": "The checkout your AI builds: checkouts, order bumps and upsells, with money changes on live checkouts you approve.",
   "author": {
     "name": "Jacob Pegs",
     "url": "https://swipefast.io"
